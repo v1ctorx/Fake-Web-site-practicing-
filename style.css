@@ -1024,3 +1024,151 @@ MIT License, Copyright (c) PriyanshuGupta28 (Priyanshu Gupta), wilsondesouza (Wi
         padding: 4px 8px;
     }
 }
+
+/* CARD FLIP - CARD COM EFEITO DE GIRO NO HOVER */
+.flip-card {
+    position: relative;
+    width: 310px;
+    height: 320px;
+    background-color: var(--card-bg);
+    color: var(--text-dark);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    perspective: 1000px;
+    cursor: pointer;
+    box-shadow: 10px 20px 32px rgba(212, 175, 55, 0.15);
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.flip-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.flip-card:hover,
+.flip-card:focus-within {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(212, 175, 55, 0.35);
+}
+
+.flip-card:hover .flip-card__image,
+.flip-card:focus-within .flip-card__image {
+    scale: 0;
+}
+
+.flip-card__content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: var(--card-bg);
+    color: var(--text-dark);
+    transform: rotateX(-90deg);
+    transform-origin: bottom;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.flip-card:hover .flip-card__content,
+.flip-card:focus-within .flip-card__content {
+    transform: rotateX(0deg);
+}
+
+.flip-card__title {
+    margin: 0;
+    padding-left: 5px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.flip-card__description {
+    margin: 10px 0 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--text-dark);
+}
+
+.flip-card button {
+    border: 1px solid var(--accent-red);
+    border-radius: 8px;
+    margin-top: 10px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-size: 10px;
+    padding: 6px 10px;
+    background-color: var(--accent-red);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.flip-card button:hover {
+    background-color: var(--accent-red-light);
+    transition: all 0.3s ease;
+}
+
+/* CARD FLIP - MOBILE */
+@media (max-width: 768px) {
+    .flip-card {
+        width: 100%;
+        max-width: 350px;
+        height: 380px;
+    }
+}
+main {
+    min-width: 0;
+}
+
+/* Menos espaço entre as sections */
+.textarea {
+    margin-bottom: 0;
+}
+
+main section {
+    padding: 30px 0;
+}
+
+/* Cards mais afastados e que se ajustam sozinhos à largura da tela */
+.card-container {
+    grid-template-columns: repeat(auto-fit, 310px);
+    justify-content: center;
+    gap: 40px 30px;
+    margin: 10px 0 0;
+}
+
+h2,
+h3 {
+    margin-bottom: 30px;
+}
+
+/* Documentary: remove a margem enorme */
+.moviearea {
+    margin: 0;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    main section {
+        padding: 25px 0;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 35px;
+        margin: 10px 20px 0;
+    }
+
+    .moviearea {
+        margin: 0;
+    }
+}

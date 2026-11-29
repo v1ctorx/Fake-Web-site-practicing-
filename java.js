@@ -39,32 +39,43 @@ fetch("https://fake-web-site-practicing.onrender.com/cars")
 
         cars.forEach((car) => {
 
+            // Card com efeito de giro (flip-card)
             const card = document.createElement("div");
-            card.classList.add("card");
+            card.classList.add("flip-card");
+            card.tabIndex = 0; // permite "virar" o card ao tocar/focar no celular
 
+            // Frente: foto do carro
             const image = document.createElement("img");
+            image.classList.add("flip-card__image");
             image.src = car.image;
             image.alt = `${car.brand} ${car.model}`;
 
+            // Verso: conteúdo que gira de baixo pra cima
             const content = document.createElement("div");
-            content.classList.add("content-card");
+            content.classList.add("flip-card__content");
+
+            const title = document.createElement("p");
+            title.classList.add("flip-card__title");
+            title.textContent = `${car.brand} ${car.model}`;
 
             const description = document.createElement("p");
+            description.classList.add("flip-card__description");
             description.textContent = car.description;
 
-            const button = document.createElement("button");
-            button.textContent = "Read more";
+            const readMore = document.createElement("button");
+            readMore.textContent = "Read more";
 
-            button.addEventListener("click", () => {
-            window.location.href = "pagecars.html";
-    });
+            readMore.addEventListener("click", () => {
+                window.location.href = "pagecars.html";
+            });
 
-    content.appendChild(description);
-    content.appendChild(button);
+            content.appendChild(title);
+            content.appendChild(description);
+            content.appendChild(readMore);
 
-    card.appendChild(image);
-    card.appendChild(content);
+            card.appendChild(image);
+            card.appendChild(content);
 
-    container.appendChild(card);
-      });
+            container.appendChild(card);
+        });
     });
