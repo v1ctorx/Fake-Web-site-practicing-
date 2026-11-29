@@ -1,81 +1,121 @@
+// TEMA CLARO / ESCURO (existe em todas as páginas)
 const page = document.querySelector("body");
 const button = document.querySelector("#buttonBtn");
 
-button.addEventListener("click", function () {
-    page.classList.toggle("light-mode");
-});
+if (button) {
+    button.addEventListener("click", function () {
+        page.classList.toggle("light-mode");
+    });
+}
 
-
+// BOTÕES DO HERO (existem só no index.html)
 const buttond = document.querySelector("#carsButton");
 const carsSection = document.querySelector("#cars");
 
-buttond.addEventListener("click", function () {
-    carsSection.scrollIntoView({
-        behavior: "smooth"
+if (buttond && carsSection) {
+    buttond.addEventListener("click", function () {
+        carsSection.scrollIntoView({ behavior: "smooth" });
     });
-});
-
+}
 
 const buttonmovie = document.querySelector("#movieButton");
 const movieSection = document.querySelector("#documentary");
 
-buttonmovie.addEventListener("click", function () {
-    movieSection.scrollIntoView({
-        behavior: "smooth"
+if (buttonmovie && movieSection) {
+    buttonmovie.addEventListener("click", function () {
+        movieSection.scrollIntoView({ behavior: "smooth" });
     });
-});
+}
 
+// LINK DE CADA CARRO -> SUA PÁGINA
+// Procura palavras-chave na marca + modelo que vem da API
+const carPages = [
+    { keywords: ["mr2"],                      page: "toyotamr2aw11.html" },
+    { keywords: ["m4"],                       page: "bmwm4f82.html" },
+    { keywords: ["supra"],                    page: "toyotasupramk4.html" },
+    { keywords: ["skyline", "r34", "gt-r"],   page: "nissanskyline.html" },
+    { keywords: ["rx-7", "rx7"],              page: "mazdarx.html" },
+    { keywords: ["911", "porsche"],           page: "porsche911.html" }
+];
 
-// Parte do back-end
-fetch("https://fake-web-site-practicing.onrender.com/cars")
-    .then((response) => {
-        return response.json();
-    })
-    .then((cars) => {
+function getCarPage(car) {
+    const name = `${car.brand} ${car.model}`.toLowerCase();
 
-        console.log(cars);
+    const match = carPages.find((item) =>
+        item.keywords.some((word) => name.includes(word))
+    );
 
-        const container = document.querySelector("#card-container");
+    return match ? match.page : "index.html";
+}
 
-        cars.forEach((car) => {
+// CARDS DOS CARROS (só no index.html)
+const container = document.querySelector("#card-container");
 
-            // Card com efeito de giro (flip-card)
-            const card = document.createElement("div");
-            card.classList.add("flip-card");
-            card.tabIndex = 0; // permite "virar" o card ao tocar/focar no celular
+if (container) {
 
-            // Frente: foto do carro
-            const image = document.createElement("img");
-            image.classList.add("flip-card__image");
-            image.src = car.image;
-            image.alt = `${car.brand} ${car.model}`;
+    // Mensagem enquanto carrega (o Render gratuito pode demorar a "acordar")
+    const status = document.createElement("p");
+    status.textContent = "Loading cars...";
+    status.style.textAlign = "center";
+    status.style.width = "100%";
+    container.appendChild(status);
 
-            // Verso: conteúdo que gira de baixo pra cima
-            const content = document.createElement("div");
-            content.classList.add("flip-card__content");
+    fetch("https://fake-web-site-practicing.onrender.com/cars")
+        .then((response) => {
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+            return response.json();
+        })
+        .then((cars) => {
 
-            const title = document.createElement("p");
-            title.classList.add("flip-card__title");
-            title.textContent = `${car.brand} ${car.model}`;
+            console.log(cars);
+            status.remove();
 
-            const description = document.createElement("p");
-            description.classList.add("flip-card__description");
-            description.textContent = car.description;
+            cars.forEach((car) => {
 
-            const readMore = document.createElement("button");
-            readMore.textContent = "Read more";
+                // Card com efeito de giro (flip-card)
+                const card = document.createElement("div");
+                card.classList.add("flip-card");
+                card.tabIndex = 0; // permite "virar" o card ao tocar/focar no celular
 
-            readMore.addEventListener("click", () => {
-                window.location.href = "pagecars.html";
+                // Frente: foto do carro
+                const image = document.createElement("img");
+                image.classList.add("flip-card__image");
+                image.src = car.image;
+                image.alt = `${car.brand} ${car.model}`;
+
+                // Verso: conteúdo que gira de baixo pra cima
+                const content = document.createElement("div");
+                content.classList.add("flip-card__content");
+
+                const title = document.createElement("p");
+                title.classList.add("flip-card__title");
+                title.textContent = `${car.brand} ${car.model}`;
+
+                const description = document.createElement("p");
+                description.classList.add("flip-card__description");
+                description.textContent = car.description;
+
+                const readMore = document.createElement("button");
+                readMore.textContent = "Read more";
+
+                readMore.addEventListener("click", () => {
+                    window.location.href = getCarPage(car);
+                });
+
+                content.appendChild(title);
+                content.appendChild(description);
+                content.appendChild(readMore);
+
+                card.appendChild(image);
+                card.appendChild(content);
+
+                container.appendChild(card);
             });
-
-            content.appendChild(title);
-            content.appendChild(description);
-            content.appendChild(readMore);
-
-            card.appendChild(image);
-            card.appendChild(content);
-
-            container.appendChild(card);
+        })
+        .catch((error) => {
+            console.error("Erro ao carregar os carros:", error);
+            status.textContent = "Could not load the cars. Please refresh the page in a few seconds.";
         });
-    });
+}
