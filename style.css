@@ -20,8 +20,7 @@
 }
 
 
-
-/* Light mode created after because I started to code the website all black */
+/*Light mode created after because I started to code the website all black*/
 .light-mode {
     color: black;
     background-color: #FAF8F3;
@@ -344,8 +343,6 @@ h2 {
     transform: translateY(-10px);
     transition: all 0.8s ease;
 }
-.card img{
-}
 
 img {
     width: 100%;
@@ -392,7 +389,6 @@ h3 {
     color: var(--gold);
     margin-bottom: 50px;
 }
-
 
 
 /* MOVIE AREA SECTION - SESSÃO DO FILME (YOUTUBE) */
@@ -459,8 +455,6 @@ footer {
     align-items: center;
     gap: 10px;
 }
-
-
 
 
 /* MOBILE VERSION 768PX  - VERSÃO MOBILE/ CELULAR*/
@@ -574,25 +568,22 @@ footer {
         margin: 0 auto;
     }
     footer {
-    background-color: var(--background-alt);
-    height: 150px;
+        background-color: var(--background-alt);
+        height: 150px;
+    }
+
+    .contentfooter img {
+        width: 180px;
+    }
+
+    .contentfooter {
+        margin: 20px;
+    }
+
+    .socialfooter {
+        gap: 25px;
+    }
 }
-
-.contentfooter img {
-    width: 180px;
-}
-
-.contentfooter {
-    margin: 20px;
-}
-
-.socialfooter {
-    gap: 25px;
-}
-}
-
-
-
 
 
 /*This is responsable fro the second page and page cars summary technical history*/
@@ -708,7 +699,6 @@ body.light-mode main td:first-child {
 }
 
 /* MAIN PAGE - MOBILE */
-
 @media (max-width: 700px) {
     main {
         width: 92%;
