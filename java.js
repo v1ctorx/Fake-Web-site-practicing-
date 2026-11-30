@@ -48,17 +48,17 @@ function getCarPage(car) {
     return match ? match.page : "index.html";
 }
 
-// CARDS DOS CARROS (só no index.html)
+//CARDS DOS CARROS (só no index.html)
 const container = document.querySelector("#card-container");
 
 if (container) {
 
-    // Mensagem enquanto carrega (o Render gratuito pode demorar a "acordar")
-    const status = document.createElement("p");
-    status.textContent = "Loading cars...";
-    status.style.textAlign = "center";
-    status.style.width = "100%";
-    container.appendChild(status);
+    // Loader enquanto carrega (o Render gratuito pode demorar a "acordar")
+    const loader = document.createElement("div");
+    loader.classList.add("cars-loader");
+    loader.setAttribute("role", "status");
+    loader.setAttribute("aria-label", "Loading cars...");
+    container.appendChild(loader);
 
     fetch("https://fake-web-site-practicing.onrender.com/cars")
         .then((response) => {
@@ -70,7 +70,7 @@ if (container) {
         .then((cars) => {
 
             console.log(cars);
-            status.remove();
+            loader.remove();
 
             cars.forEach((car) => {
 
@@ -116,6 +116,11 @@ if (container) {
         })
         .catch((error) => {
             console.error("Erro ao carregar os carros:", error);
-            status.textContent = "Could not load the cars. Please refresh the page in a few seconds.";
+            loader.remove();
+
+            const message = document.createElement("p");
+            message.classList.add("cars-message");
+            message.textContent = "Could not load the cars. Please refresh the page in a few seconds.";
+            container.appendChild(message);
         });
 }

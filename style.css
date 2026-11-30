@@ -166,7 +166,7 @@ main {
 }
 
 
-/* HERO SECTION - SESSÕES */
+/*HERO SECTION - SESSÕES */
 .textarea {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -867,6 +867,71 @@ main section {
     padding: 30px 0;
 }
 
+/*LOADER DOS CARDS - quadrado que pula enquanto a API carrega*/
+.cars-loader {
+    --loader-size: 48px;
+    width: var(--loader-size);
+    height: var(--loader-size);
+    margin: 30px auto calc(var(--loader-size) * 0.8);
+    position: relative;
+    /*ocupa a linha inteira do grid dos cards*/
+    grid-column: 1 / -1;
+}
+.cars-loader::before {
+    content: '';
+    width: var(--loader-size);
+    height: 5px;
+    background: #f0808050;
+    position: absolute;
+    top: calc(var(--loader-size) * 1.25);
+    left: 0;
+    border-radius: 50%;
+    animation: carsLoaderShadow 0.5s linear infinite;
+}
+.cars-loader::after {
+    content: '';
+    width: 100%;
+    height: 100%;
+    background: #f08080;
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 4px;
+    animation: carsLoaderJump 0.5s linear infinite;
+}
+@keyframes carsLoaderJump {
+    15% {
+        border-bottom-right-radius: 3px;
+    }
+    25% {
+        transform: translateY(calc(var(--loader-size) * 0.1875)) rotate(22.5deg);
+    }
+    50% {
+        transform: translateY(calc(var(--loader-size) * 0.375)) scale(1, .9) rotate(45deg);
+        border-bottom-right-radius: calc(var(--loader-size) * 0.8333);
+    }
+    75% {
+        transform: translateY(calc(var(--loader-size) * 0.1875)) rotate(67.5deg);
+    }
+    100% {
+        transform: translateY(0) rotate(90deg);
+    }
+}
+@keyframes carsLoaderShadow {
+    0%,
+    100% {
+        transform: scale(1, 1);
+    }
+    50% {
+        transform: scale(1.2, 1);
+    }
+}
+
+/*Mensagem de erro dos cards*/
+.cars-message {
+    grid-column: 1 / -1;
+    text-align: center;
+}
 
 /*Cards mais afastados e que se ajustam sozinhos à largura da tela*/
 .card-container {
@@ -887,9 +952,7 @@ h3 {
 }
 
 
-/* ==========================================================
-   VERSÃO MOBILE / CELULAR - TUDO JUNTO AQUI NO FINAL
-   ========================================================== */
+/*VERSÃO MOBILE / CELULAR - TUDO JUNTO AQUI NO FINAL*/
 
 /*MOBILE - PÁGINA DE RESUMO TÉCNICO (700px)*/
 @media (max-width: 700px) {
